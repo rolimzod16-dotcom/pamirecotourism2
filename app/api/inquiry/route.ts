@@ -29,8 +29,14 @@ export async function POST(request: Request) {
     const payload = inquirySchema.safeParse(await readJson(request));
     if (!payload.success) return NextResponse.json({ error: 'Invalid inquiry' }, { status: 400 });
     if (payload.data.website) return NextResponse.json({ ok: true, stored: false });
-    const tours = await listPublished();
-    const details = detailsSchema(tours.map((tour) => tour.slug)).safeParse(JSON.parse(payload.data.message));
+    // A catalog read failure must not reject a real inquiry: fall back to accepting any tour slug.
+    const tours = await listPublished().catch((error) => {
+      console.error('Inquiry: tour catalog read failed', error instanceof Error ? error.message : 'error');
+      return null;
+    });
+    const parsedMessage = JSON.parse(payload.data.message) as { activity?: unknown };
+    const slugs = tours ? tours.map((tour) => tour.slug) : [String(parsedMessage.activity ?? '')];
+    const details = detailsSchema(slugs).safeParse(parsedMessage);
     if (!details.success) return NextResponse.json({ error: 'Invalid trip details' }, { status: 400 });
     const trip = details.data;
     const fields = [
@@ -38,7 +44,7 @@ export async function POST(request: Request) {
       line('Почта', payload.data.email),
       line('Телефон', trip.phone),
       line('Связаться через', trip.contactMethod),
-      line('Тур', trip.activity === 'custom' ? 'Индивидуальный маршрут' : tours.find((tour) => tour.slug === trip.activity)?.title ?? trip.activity),
+      line('Тур', trip.activity === 'custom' ? 'Индивидуальный маршрут' : tours?.find((tour) => tour.slug === trip.activity)?.title ?? trip.activity),
       line('Направление', destinations.find((place) => place.slug === trip.destination)?.name),
       line('Даты', `${trip.preferredDate}${trip.flexible ? ' (гибко)' : ''}`),
       line('Человек', trip.groupSize),

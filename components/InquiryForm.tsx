@@ -8,6 +8,7 @@ import { destinations } from '@/data/destinations';
 import { tours } from '@/data/tours';
 import { site } from '@/data/site';
 import { Reveal } from './Reveal';
+import { trackLead } from './SiteAnalytics';
 const c = home.inquiry;
 const tripSchema = z.object({ activity: z.string().min(1, c.required), destination: z.string(), specialRequest: z.string() });
 const detailsSchema = z.object({ preferredDate: z.string().min(1, c.required), groupSize: z.number().int().min(1, c.invalidGroup), flexible: z.boolean() });
@@ -56,6 +57,7 @@ export function InquiryForm({ activities }: { activities?: { slug: string; title
       }) });
       if (!response.ok) throw new Error('Submission failed');
       const payload = await response.json() as { stored?: boolean };
+      trackLead('trip');
       setStored(Boolean(payload.stored));
       setStatus('success');
     } catch { setStatus('error'); }

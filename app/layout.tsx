@@ -11,6 +11,7 @@ import { WhatsAppButton } from '@/components/WhatsAppButton';
 import { CurrencyProvider } from '@/components/CurrencyProvider';
 import { getRates } from '@/lib/rates';
 import { SiteChrome } from '@/components/SiteChrome';
+import { SiteAnalytics } from '@/components/SiteAnalytics';
 const display = Plus_Jakarta_Sans({ subsets: ['latin'], variable: '--font-display', display: 'swap' });
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'swap' });
 const organizationLd = {
@@ -22,8 +23,15 @@ const organizationLd = {
   knowsLanguage: ['en', 'ru', 'tg'],
   ...(seo.sameAs.length && { sameAs: seo.sameAs }),
 };
-export const metadata: Metadata = createMetadata({ title: chrome.homeTitle, description: seo.description });
+export const metadata: Metadata = {
+  ...createMetadata({ title: chrome.homeTitle, description: seo.description }),
+  // Search Console / Yandex Webmaster ownership tags, set as Vercel env vars.
+  verification: {
+    google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || undefined,
+    yandex: process.env.NEXT_PUBLIC_YANDEX_VERIFICATION || undefined,
+  },
+};
 export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   const rates = await getRates();
-  return <html lang="en"><body className={`${display.variable} ${inter.variable}`}><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationLd).replace(/</g, '\\u003c') }} /><CurrencyProvider rates={rates}><SiteChrome header={<Header />} footer={<><Footer /><WhatsAppButton /></>}>{children}</SiteChrome></CurrencyProvider></body></html>;
+  return <html lang="en"><body className={`${display.variable} ${inter.variable}`}><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationLd).replace(/</g, '\\u003c') }} /><CurrencyProvider rates={rates}><SiteChrome header={<Header />} footer={<><Footer /><WhatsAppButton /></>}>{children}</SiteChrome></CurrencyProvider><SiteAnalytics consentKey="pe-consent" banner={{ text: 'We use cookies for anonymous visit statistics (Google Analytics, Yandex Metrica) to improve the site.', accept: 'Accept', decline: 'Only essential' }} /></body></html>;
 }

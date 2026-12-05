@@ -6,6 +6,7 @@ type TourChoice = { slug: string; title: string };
 import { destinations } from '@/data/destinations';
 import { site } from '@/data/site';
 import { useExpedition } from './ExpeditionProvider';
+import { trackLead } from '@/components/SiteAnalytics';
 
 const groups = [
   { value: '1', label: 'Solo Traveler (Open to car-sharing)', size: 1 },
@@ -50,6 +51,7 @@ export function BookingSection({ tours = catalogTours }: { tours?: TourChoice[] 
       }) });
       if (!response.ok) throw new Error('Inquiry failed');
       const payload = await response.json() as { stored?: boolean };
+      trackLead('home_booking');
       setStored(Boolean(payload.stored));
       setStatus('success');
     } catch { setStatus('error'); setError('We could not send that inquiry. Please try again or message us on WhatsApp.'); }
