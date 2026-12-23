@@ -171,6 +171,14 @@ export const teamPortraits: Record<string, string> = {
 };
 
 export const galleryPhotos: GalleryPhoto[] = [
+  { id: "photo-093", category: "Lakes", src: "/photos/landscapes/01.jpg", alt: "Deep blue mountain lake under scattered clouds, Tajikistan", caption: "Mountain lake" },
+  { id: "photo-094", category: "Mountains", src: "/photos/landscapes/02.jpg", alt: "Turquoise river winding through a rocky valley, Tajikistan", caption: "Turquoise mountain river" },
+  { id: "photo-095", category: "Mountains", src: "/photos/landscapes/03.jpg", alt: "Green valley with a stream below dark peaks, Tajikistan", caption: "Green mountain valley" },
+  { id: "photo-096", category: "Lakes", src: "/photos/landscapes/04.jpg", alt: "Small lake below a red mountain in golden steppe, Tajikistan", caption: "Lake below a red mountain" },
+  { id: "photo-097", category: "Lakes", src: "/photos/landscapes/05.jpg", alt: "Sunlight over a blue mountain lake, Tajikistan", caption: "Sunlit mountain lake" },
+  { id: "photo-098", category: "Mountains", src: "/photos/landscapes/06.jpg", alt: "Braided river in a wide mountain valley, Tajikistan", caption: "River valley" },
+  { id: "photo-099", category: "Mountains", src: "/photos/landscapes/07.jpg", alt: "Boulders and trees in a mountain valley, Tajikistan", caption: "Boulders in a mountain valley" },
+  { id: "photo-100", category: "4x4 and Roads", src: "/photos/landscapes/08.jpg", alt: "Gravel road between steep mountains, Tajikistan", caption: "Mountain road" },
   { id: "photo-001", category: "Lakes", src: "/photos/places/iskandarkul/01.jpg", alt: "Iskandarkul Lake, Tajikistan", caption: "Iskandarkul Lake · photograph 1" },
   { id: "photo-002", category: "Lakes", src: "/photos/places/iskandarkul/02.jpg", alt: "Iskandarkul Lake, Tajikistan", caption: "Iskandarkul Lake · photograph 2" },
   { id: "photo-003", category: "Lakes", src: "/photos/places/iskandarkul/03.jpg", alt: "Iskandarkul Lake, Tajikistan", caption: "Iskandarkul Lake · photograph 3" },
