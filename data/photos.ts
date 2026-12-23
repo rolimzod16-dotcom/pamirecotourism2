@@ -3,6 +3,9 @@ export type SitePhoto = { src: string; alt: string };
 export type GalleryCategory = 'Lakes' | 'Mountains' | 'Treks' | '4x4 and Roads' | 'People and Culture';
 export type GalleryPhoto = { id: string; category: GalleryCategory; src: string; alt: string; caption: string };
 
+/* Main photograph on the home page. */
+export const homeHero: SitePhoto = { src: "/photos/landscapes/02.jpg", alt: "Turquoise river winding through a rocky valley, Tajikistan" };
+
 export const heroSlides: SitePhoto[] = [
   { src: "/photos/hero/bg-hero.jpg", alt: "Autumn river valley in Tajikistan" },
   { src: "/photos/places/iskandarkul/01.jpg", alt: "Iskandarkul Lake, Tajikistan" },

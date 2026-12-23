@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { Award, CalendarDays, Car, Compass, Footprints, House, MapPin, Mountain, Search, ShieldCheck, Users, type LucideIcon } from 'lucide-react';
 import { catalogTours, tourPrice, type CatalogTour } from '@/content/expedition-home';
 type HomeTour = CatalogTour & { priceAmount?: string; priceCaption?: string; priceUsd?: number | null };
-import { heroSlides } from '@/data/photos';
+import { homeHero } from '@/data/photos';
 import { useExpedition, type ExpeditionFilters } from './ExpeditionProvider';
 import { Money } from '@/components/Money';
 
@@ -37,7 +37,7 @@ export function Finder({ tours = catalogTours }: { tours?: HomeTour[] }) {
   const [region, setRegion] = useState(filters.region);
   const [activity, setActivity] = useState(filters.activity);
   const [season, setSeason] = useState(filters.season);
-  const hero = heroSlides[0];
+  const hero = homeHero;
   const shown = useMemo(() => tours.filter((tour) => visible(tour, filters)), [filters, tours]);
 
   const search = (event: FormEvent) => {
